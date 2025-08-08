@@ -1,88 +1,69 @@
 import React, { useState } from 'react';
 import './HireBus.css';
+import { useTranslation } from 'react-i18next';
 
 const HireBus = () => {
-  const [formData, setFormData] = useState({
-    vehicleType: '',
-    busSize: '',
+  const { t } = useTranslation();
+  const [form, setForm] = useState({
+    type: '',
+    size: '',
     amenities: [],
     route: '',
-    date: ''
+    date: '',
   });
 
-  const amenitiesList = ['AC', 'Wi-Fi', 'Recliner Seats', 'Music System', 'Charging Port'];
+  const handleChange = (e) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  };
 
   const handleAmenityChange = (e) => {
     const { value, checked } = e.target;
-    setFormData((prev) => ({
+    setForm((prev) => ({
       ...prev,
       amenities: checked
         ? [...prev.amenities, value]
-        : prev.amenities.filter((item) => item !== value),
+        : prev.amenities.filter((a) => a !== value),
     }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Form Data:', formData);
-    alert('Your booking has been submitted!');
+    console.log('Form Submitted:', form);
   };
 
   return (
-    <div className="hire-bus-container">
-      <h2>Cab / Bus Hiring Form</h2>
-      <form onSubmit={handleSubmit}>
-        <label>Select Vehicle:</label>
-        <select
-          onChange={(e) => setFormData({ ...formData, vehicleType: e.target.value })}
-          required
-        >
-          <option value="">Select</option>
-          <option value="Cab">Cab</option>
-          <option value="Mini Bus">Mini Bus</option>
-          <option value="Full Bus">Full Bus</option>
-        </select>
+    <form className="hire-form" onSubmit={handleSubmit}>
+      <label>{t('vehicleType')}</label>
+      <select name="type" onChange={handleChange} required>
+        <option value="">{t("select")}</option>
+        <option value="cab">Cab</option>
+        <option value="minibus">Mini Bus</option>
+        <option value="bus">Full Bus</option>
+      </select>
 
-        <label>Bus Size (if applicable):</label>
-        <select
-          onChange={(e) => setFormData({ ...formData, busSize: e.target.value })}
-        >
-          <option value="">Select</option>
-          <option value="15-Seater">15-Seater</option>
-          <option value="25-Seater">25-Seater</option>
-          <option value="40-Seater">40-Seater</option>
-        </select>
+      <label>{t('busSize')}</label>
+      <select name="size" onChange={handleChange}>
+        <option value="">{t("select")}</option>
+        <option value="15">15 Seater</option>
+        <option value="25">25 Seater</option>
+        <option value="40">40 Seater</option>
+      </select>
 
-        <label>Amenities:</label>
-        {amenitiesList.map((item) => (
-          <div key={item}>
-            <input
-              type="checkbox"
-              value={item}
-              onChange={handleAmenityChange}
-            />
-            {item}
-          </div>
-        ))}
+      <label>{t('amenities')}</label>
+      <div>
+        <input type="checkbox" value="AC" onChange={handleAmenityChange} /> AC
+        <input type="checkbox" value="WiFi" onChange={handleAmenityChange} /> WiFi
+        <input type="checkbox" value="Recliner" onChange={handleAmenityChange} /> Recliner
+      </div>
 
-        <label>Route / Destination:</label>
-        <input
-          type="text"
-          placeholder="E.g., Chennai to Bangalore"
-          required
-          onChange={(e) => setFormData({ ...formData, route: e.target.value })}
-        />
+      <label>{t('route')}</label>
+      <input type="text" name="route" onChange={handleChange} required />
 
-        <label>Travel Date:</label>
-        <input
-          type="date"
-          required
-          onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-        />
+      <label>{t('date')}</label>
+      <input type="date" name="date" onChange={handleChange} required />
 
-        <button type="submit">Submit Booking</button>
-      </form>
-    </div>
+      <button type="submit">{t('submit')}</button>
+    </form>
   );
 };
 

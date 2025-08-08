@@ -1,0 +1,11 @@
+{
+  "title": "Hire a Cab or Bus",
+  "vehicleType": "Vehicle Type",
+  "select": "Select",
+  "busSize": "Bus Size",
+  "amenities": "Amenities",
+  "route": "Custom Route",
+  "date": "Date",
+  "submit": "Submit",
+  "language": "Language"
+}
